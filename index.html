@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CosmendAI — Learn Anything in Record Time</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+
+  <!-- Quiz overlay -->
+  <div id="quiz-overlay" class="quiz-overlay hidden"></div>
+
+  <!-- App Shell -->
+  <div id="app" class="app-shell hidden">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">CosmendAI</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item" data-view="dashboard" onclick="navigate('dashboard');return false;">
+          <span class="nav-icon">⊞</span> Dashboard
+        </a>
+        <a href="#" class="nav-item" data-view="my-courses" onclick="navigate('my-courses');return false;">
+          <span class="nav-icon">◈</span> My Courses
+        </a>
+        <a href="#" class="nav-item nav-new" onclick="navigate('landing');return false;">
+          <span class="nav-icon">＋</span> New Course
+        </a>
+        <a href="#" class="nav-item" data-view="progress" onclick="navigate('progress');return false;">
+          <span class="nav-icon">◎</span> Progress
+        </a>
+        <a href="#" class="nav-item" data-view="settings" onclick="navigate('settings');return false;">
+          <span class="nav-icon">⊙</span> Settings
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content" id="main-content">
+      <!-- Rendered by views.js -->
+    </main>
+
+    <!-- Mobile bottom nav -->
+    <nav class="bottom-nav" id="bottom-nav">
+      <a href="#" class="bottom-nav-item" data-view="dashboard" onclick="navigate('dashboard');return false;">
+        <span>⊞</span><small>Home</small>
+      </a>
+      <a href="#" class="bottom-nav-item" data-view="my-courses" onclick="navigate('my-courses');return false;">
+        <span>◈</span><small>Courses</small>
+      </a>
+      <a href="#" class="bottom-nav-item bottom-nav-new" onclick="navigate('landing');return false;">
+        <span>＋</span><small>New</small>
+      </a>
+      <a href="#" class="bottom-nav-item" data-view="progress" onclick="navigate('progress');return false;">
+        <span>◎</span><small>Progress</small>
+      </a>
+      <a href="#" class="bottom-nav-item" data-view="settings" onclick="navigate('settings');return false;">
+        <span>⊙</span><small>Settings</small>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Landing Page (outside app shell) -->
+  <div id="landing-page" class="landing-page">
+    <div class="landing-bg-orb landing-orb-1"></div>
+    <div class="landing-bg-orb landing-orb-2"></div>
+    <div class="landing-bg-orb landing-orb-3"></div>
+
+    <header class="landing-header">
+      <div class="landing-logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">CosmendAI</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <p class="hero-eyebrow">AI-Powered Learning</p>
+      <h1 class="hero-heading">
+        <span class="gradient-text">Learn anything</span><br />in record time.
+      </h1>
+      <p class="hero-sub">Type any topic and get a full personalized course — lessons, quizzes, projects — in seconds.</p>
+
+      <div class="hero-input-wrap">
+        <input
+          type="text"
+          id="topic-input"
+          class="hero-input"
+          placeholder="Teach me machine learning..."
+          autocomplete="off"
+        />
+        <button class="hero-btn" id="build-btn" onclick="startGeneration()">
+          Build My Course <span class="btn-arrow">→</span>
+        </button>
+      </div>
+
+      <div id="back-link-wrap" class="back-link-wrap hidden">
+        <a href="#" onclick="navigate('dashboard');return false;" class="back-link">← Back to my courses</a>
+      </div>
+    </section>
+
+    <section class="example-cards">
+      <p class="example-label">Popular topics to get started</p>
+      <div class="cards-grid" id="example-cards-grid">
+        <div class="example-card" onclick="setTopic('Machine Learning')">
+          <span class="card-icon">🤖</span>
+          <span class="card-title">Machine Learning</span>
+        </div>
+        <div class="example-card" onclick="setTopic('Japanese Language')">
+          <span class="card-icon">🇯🇵</span>
+          <span class="card-title">Japanese</span>
+        </div>
+        <div class="example-card" onclick="setTopic('Black Holes and Astrophysics')">
+          <span class="card-icon">🕳️</span>
+          <span class="card-title">Black Holes</span>
+        </div>
+        <div class="example-card" onclick="setTopic('USACO Silver Competitive Programming')">
+          <span class="card-icon">🏆</span>
+          <span class="card-title">USACO Silver</span>
+        </div>
+        <div class="example-card" onclick="setTopic('Personal Finance and Investing')">
+          <span class="card-icon">💰</span>
+          <span class="card-title">Personal Finance</span>
+        </div>
+        <div class="example-card" onclick="setTopic('Guitar from Scratch')">
+          <span class="card-icon">🎸</span>
+          <span class="card-title">Guitar</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Generation Loading Screen -->
+  <div id="generation-screen" class="generation-screen hidden">
+    <div class="gen-orb"></div>
+    <h2 class="gen-title">Building your course...</h2>
+    <div class="gen-steps" id="gen-steps">
+      <div class="gen-step" data-step="0">
+        <span class="step-dot"></span>
+        <span class="step-text">Analyzing your topic...</span>
+      </div>
+      <div class="gen-step" data-step="1">
+        <span class="step-dot"></span>
+        <span class="step-text">Mapping your learning path...</span>
+      </div>
+      <div class="gen-step" data-step="2">
+        <span class="step-dot"></span>
+        <span class="step-text">Building course modules...</span>
+      </div>
+      <div class="gen-step" data-step="3">
+        <span class="step-dot"></span>
+        <span class="step-text">Crafting lesson outlines...</span>
+      </div>
+      <div class="gen-step" data-step="4">
+        <span class="step-dot"></span>
+        <span class="step-text">Almost ready...</span>
+      </div>
+    </div>
+    <div class="gen-progress-wrap">
+      <div class="gen-progress-bar" id="gen-progress-bar"></div>
+    </div>
+    <div id="gen-error" class="gen-error hidden">
+      <p id="gen-error-msg" class="gen-error-msg"></p>
+      <button class="btn btn-primary" onclick="navigate('landing')">Try Again</button>
+    </div>
+  </div>
+
+  <script src="store.js"></script>
+  <script src="api.js"></script>
+  <script src="views.js"></script>
+  <script src="quiz.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
